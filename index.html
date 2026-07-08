@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geocoding MapTiler</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:450px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+.info{
+    text-align:center;
+    margin-bottom:20px;
+    color:#555;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#3498db;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#3498db;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.hasil{
+    background:#f8f9fa;
+    border-radius:10px;
+    padding:15px;
+    border:1px solid #ddd;
+}
+
+.hasil p{
+    margin:12px 0;
+    font-size:16px;
+}
+
+.hasil span{
+    color:#0077cc;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Geocoding MapTiler</h2>
+
+<div class="info">
+    <p><b>Nama:</b> Muhammad Hafidh Nasrullah</p>
+    <p><b>NIM:</b> 20240140008</p>
+</div>
+
+<div class="input-group">
+    <input type="text" id="kota" placeholder="Masukkan nama kota">
+    <button onclick="cariKota()">Cari</button>
+</div>
+
+<div class="hasil">
+    <p><b>Place Name ID :</b> <span id="placeid">-</span></p>
+    <p><b>Kota :</b> <span id="lokasi">-</span></p>
+    <p><b>Tipe :</b> <span id="tipe">-</span></p>
+    <p><b>Koordinat :</b> <span id="koordinat">-</span></p>
+</div>
+
+</div>
+
+<script>
+function cariKota(){
+
+    let kota = $("#kota").val();
+
+    $.getJSON(`https://api.maptiler.com/geocoding/${encodeURIComponent(kota)}.json?key=h3y2jTCqi53C8vJTigYx`, function(data){
+
+        if(data.features.length == 0){
+            alert("Kota tidak ditemukan");
+            return;
+        }
+
+        let h = data.features[0];
+
+        $("#placeid").html(h.place_name);
+        $("#lokasi").html(h.matching_text || h.text);
+        $("#tipe").html(h.place_type_name || h.place_type[0]);
+        $("#koordinat").html(h.geometry.coordinates[1] + ", " + h.geometry.coordinates[0]);
+
+    });
+}
+</script>
+
+</body>
+</html>
